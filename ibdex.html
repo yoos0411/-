@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>刘洪志 - 中期答辩</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: #fff;
+      color: #222;
+    }
+
+    /* 出错时显示在这里，方便排查 */
+    #errorBox {
+      display: none;
+      background: #fff3f3;
+      border-bottom: 2px solid #e33;
+      color: #c00;
+      padding: 10px 16px;
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+
+    /* ========= 主页 ========= */
+    #home {
+      max-width: 380px;
+      margin: 0 auto;
+      padding: 70px 28px 40px;
+    }
+    #home h2 {
+      font-size: 26px;
+      font-weight: 500;
+      margin: 0 0 6px;
+      letter-spacing: 1px;
+    }
+    #home .sub {
+      font-size: 13px;
+      color: #999;
+      margin: 0 0 26px;
+      letter-spacing: 0.5px;
+    }
+    #home a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      font-size: 17px;
+      color: #222;
+      text-decoration: none;
+      border-bottom: 1px solid #eee;
+      cursor: pointer;
+      transition: background 0.15s, padding-left 0.15s;
+    }
+    #home a:hover {
+      background: #f7f9fc;
+      padding-left: 22px;
+      color: #0969da;
+    }
+    #home a .arrow {
+      font-size: 13px;
+      color: #bbb;
+    }
+
+    /* ========= 内容页 ========= */
+    #detail { display: none; }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 18px;
+      border-bottom: 1px solid #e5e5e5;
+      background: #fafafa;
+      font-size: 15px;
+    }
+    .bar button {
+      padding: 5px 14px;
+      font-size: 14px;
+      color: #222;
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .bar #pageTitle { color: #666; }
+
+    #content {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 8px 24px 60px;
+      line-height: 1.8;
+    }
+    #content h2 {
+      font-size: 22px;
+      border-left: 4px solid #0969da;
+      padding-left: 10px;
+      margin: 24px 0 8px;
+    }
+    #content h3 {
+      font-size: 16px;
+      margin: 24px 0 6px;
+    }
+    #content p { margin: 8px 0; }
+    #content pre {
+      background: #f4f5f7;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+      font-size: 13px;
+    }
+
+    /* CSS 示例块 */
+    .box {
+      padding: 12px 16px;
+      background: #eef2f7;
+      border-radius: 6px;
+      display: inline-block;
+      transition: 0.2s;
+    }
+    .box:hover { background: #cfe0f5; }
+
+    /* 切换状态 */
+    body.detail #home { display: none; }
+    body.detail #detail { display: block; }
+  </style>
+</head>
+<body>
+
+  <div id="errorBox"></div>
+
+  <!-- 主页目录 -->
+  <div id="home">
+    <h2>刘洪志</h2>
+    <p class="sub">HTML / CSS / JS 学习笔记</p>
+
+    <a data-page="markdown">Markdown <span class="arrow">›</span></a>
+    <a data-page="git">Git <span class="arrow">›</span></a>
+    <a data-page="github">GitHub <span class="arrow">›</span></a>
+    <a data-page="html">HTML <span class="arrow">›</span></a>
+    <a data-page="css">CSS <span class="arrow">›</span></a>
+    <a data-page="js">JavaScript <span class="arrow">›</span></a>
+  </div>
+
+  <!-- 内容页 -->
+  <div id="detail">
+    <div class="bar">
+      <button id="backBtn">← 返回</button>
+      <span id="pageTitle"></span>
+    </div>
+    <div id="content"></div>
+  </div>
+
+  <script>
+    // 把报错直接显示在页面上，方便定位
+    window.onerror = function (msg, src, line) {
+      var box = document.getElementById('errorBox');
+      if (!box) return;
+      box.style.display = 'block';
+      box.textContent += '出错：' + msg + '（第 ' + line + ' 行）\n';
+    };
+
+    var pages = {
+      markdown: {
+        title: 'Markdown',
+        body:
+          '<h2>Markdown 学习笔记</h2>' +
+          '<h3>一、什么是 Markdown</h3>' +
+          '<p>用简单符号写排版的纯文本格式，改起来快，GitHub 上可以直接渲染。</p>' +
+          '<h3>二、基础语法</h3>' +
+          '<pre># 一级标题\n## 二级标题\n### 三级标题\n\n- 无序列表\n**加粗**\n`行内代码`</pre>' +
+          '<h3>三、优缺点</h3>' +
+          '<p>优点：纯文本、体积小、版本对比清晰。<br>缺点：复杂排版和精细样式做不了。</p>'
+      },
+      git: {
+        title: 'Git',
+        body:
+          '<h2>Git 学习笔记</h2>' +
+          '<h3>一、四个核心区域</h3>' +
+          '<p>工作区 → 暂存区 → 本地仓库 → 远程仓库。</p>' +
+          '<h3>二、常用命令</h3>' +
+          '<pre>git add .\ngit commit -m 提交说明\ngit push origin main</pre>' +
+          '<h3>三、版本回滚</h3>' +
+          '<p>git reset：改写历史，适合本地没推送过的情况。<br>git revert：新增一次反向提交，保留历史，已推送的项目更安全。</p>' +
+          '<h3>四、冲突解决</h3>' +
+          '<p>找到文件里的冲突标记，手动留下正确内容，再 add + commit。</p>'
+      },
+      github: {
+        title: 'GitHub',
+        body:
+          '<h2>GitHub 学习笔记</h2>' +
+          '<h3>一、基础名词</h3>' +
+          '<p>Repository 仓库、Fork 复制、Pull Request 合并请求、Clone 克隆、Commit 提交、Branch 分支。</p>' +
+          '<h3>二、基础操作流程</h3>' +
+          '<p>注册登录 → 创建仓库 → 上传或新建文件 → 在线编辑预览 → 填写提交说明 → 后续迭代更新。</p>' +
+          '<h3>三、Pages 部署</h3>' +
+          '<p>仓库 Settings → Pages → 选择分支 → 保存后生成网址，可用于静态网页展示。</p>'
+      },
+      html: {
+        title: 'HTML',
+        body:
+          '<h2>HTML 学习笔记</h2>' +
+          '<h3>一、常用标签</h3>' +
+          '<p>标题 h1~h6、段落 p、链接 a、图片 img、列表 ul/ol/li、按钮 button、表格 table、输入框 input、容器 div/span。</p>' +
+          '<h3>二、最小示例</h3>' +
+          '<h3>这是一个标题</h3>' +
+          '<p>这是一个段落，里面有 <a href="#">链接</a> 和 <button>按钮</button>。</p>' +
+          '<p><input placeholder="输入框示例" /></p>' +
+          '<h3>三、块级与行内元素</h3>' +
+          '<p>块级元素独占一行（div、p、h1），行内元素能并排（span、a、b）。</p>'
+      },
+      css: {
+        title: 'CSS',
+        body:
+          '<h2>CSS 学习笔记</h2>' +
+          '<h3>一、三种引入方式</h3>' +
+          '<p>外部样式表（推荐）、内部 style 标签、行内 style 属性。</p>' +
+          '<h3>二、常用选择器</h3>' +
+          '<p>标签选择器、类选择器（最常用）、id 选择器。</p>' +
+          '<h3>三、盒模型</h3>' +
+          '<p>内容 + 内边距 padding + 边框 border + 外边距 margin。</p>' +
+          '<div class="box">鼠标移上来会变色</div>'
+      },
+      js: {
+        title: 'JavaScript',
+        body:
+          '<h2>JavaScript 学习笔记</h2>' +
+          '<h3>一、基础语法</h3>' +
+          '<p>变量、数据类型、运算符、条件判断、循环、函数。</p>' +
+          '<h3>二、DOM 操作</h3>' +
+          '<p>找到元素 → 改文字 → 改样式 → 绑定点击事件。</p>' +
+          '<h3>三、小示例</h3>' +
+          '<h3 id="t" style="color:#333">初始标题</h3>' +
+          '<button id="b">点我变蓝</button>' +
+          '<h3>四、调试方法</h3>' +
+          '<p>优先用 console.log 打印变量实际值，再往下查逻辑。</p>'
+      }
+    };
+
+    function openPage(key) {
+      pageTitle.textContent = pages[key].title;
+      content.innerHTML = pages[key].body;
+      document.body.classList.add('detail');
+      window.scrollTo(0, 0);
+
+      if (key === 'js') {
+        var btn = document.getElementById('b');
+        var title = document.getElementById('t');
+        if (btn && title) {
+          btn.onclick = function () {
+            title.textContent = '内容已更新！';
+            title.style.color = '0969da'.replace('0969da', 'blue');
+          };
+        }
+      }
+    }
+
+    function goBack() {
+      document.body.classList.remove('detail');
+      content.innerHTML = '';
+      window.scrollTo(0, 0);
+    }
+
+    // 事件绑定放在最后，确保上面的元素都已存在
+    var pageTitle = document.getElementById('pageTitle');
+    var content = document.getElementById('content');
+
+    document.querySelectorAll('#home a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        openPage(a.getAttribute('data-page'));
+      });
+    });
+
+    document.getElementById('backBtn').addEventListener('click', goBack);
+  </script>
+</body>
+</html>
